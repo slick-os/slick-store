@@ -1,0 +1,372 @@
+window.store-win {
+    background-color: #ffffff;
+    color: #111827;
+    font-family: "DejaVu Sans", sans-serif;
+}
+
+.sidebar {
+    background-color: #f6f7f9;
+    border-right: 1px solid rgba(0, 0, 0, 0.07);
+    padding: 16px 10px;
+    min-width: 185px;
+}
+
+.side-section {
+    font-size: 11px;
+    font-weight: 700;
+    color: #4b5563;
+    padding: 10px 10px 6px 10px;
+}
+
+.nav-btn {
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 10px;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.nav-btn:hover {
+    background-color: rgba(0, 0, 0, 0.045);
+    color: #111827;
+}
+
+.nav-btn.active {
+    background-color: #0284c7;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.right-pane {
+    background-color: #ffffff;
+}
+
+.toolbar {
+    background-color: #ffffff;
+    background-image: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    padding: 12px 22px;
+}
+
+.page-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.search-bar {
+    background-color: #f3f4f6;
+    color: #111827;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 999px;
+    padding: 6px 16px;
+    min-width: 240px;
+    font-size: 13px;
+}
+
+.search-bar:focus {
+    border-color: #0284c7;
+    background-color: #ffffff;
+}
+
+.pill-btn {
+    background-color: #f3f4f6;
+    background-image: none;
+    box-shadow: none;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 999px;
+    padding: 6px 14px;
+    color: #111827;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pill-btn:hover {
+    background-color: #e5e7eb;
+}
+
+.hero-card {
+    background-image: linear-gradient(135deg, #e0f2fe 0%, #eff6ff 55%, #eef2ff 100%);
+    background-color: #e0f2fe;
+    border: 1px solid rgba(2, 132, 199, 0.16);
+    border-radius: 18px;
+    padding: 20px 24px;
+    box-shadow: 0 2px 10px rgba(2, 132, 199, 0.06);
+}
+
+.hero-card:hover {
+    border-color: rgba(2, 132, 199, 0.36);
+}
+
+.hero-badge {
+    background-color: rgba(2, 132, 199, 0.14);
+    color: #0369a1;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.hero-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.hero-sub {
+    font-size: 13px;
+    color: #475569;
+}
+
+.section-hdr {
+    font-size: 14px;
+    font-weight: 700;
+    color: #111827;
+    padding: 4px 2px 0 2px;
+}
+
+.app-card {
+    background-color: #f8fafc;
+    background-image: none;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.065);
+    border-radius: 16px;
+    padding: 15px 16px;
+}
+
+.app-card:hover {
+    background-color: #f1f5f9;
+    border-color: rgba(2, 132, 199, 0.35);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.app-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.app-summary {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.app-dev {
+    font-size: 11px;
+    color: #4b5563;
+}
+
+.badge-verified {
+    background-color: rgba(2, 132, 199, 0.12);
+    color: #0284c7;
+    border-radius: 999px;
+    padding: 1px 6px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.badge-installed {
+    background-color: rgba(16, 185, 129, 0.14);
+    color: #047857;
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.badge-get {
+    background-color: rgba(2, 132, 199, 0.10);
+    color: #0284c7;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.primary-btn {
+    background-color: #0284c7;
+    background-image: none;
+    box-shadow: none;
+    border: none;
+    border-radius: 999px;
+    padding: 9px 22px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.primary-btn:hover {
+    background-color: #0369a1;
+}
+
+.primary-btn:disabled {
+    opacity: 0.5;
+}
+
+.danger-btn {
+    background-color: rgba(239, 68, 68, 0.10);
+    background-image: none;
+    box-shadow: none;
+    border: 1px solid rgba(239, 68, 68, 0.22);
+    border-radius: 999px;
+    padding: 9px 18px;
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.danger-btn:hover {
+    background-color: rgba(239, 68, 68, 0.18);
+}
+
+.detail-hero {
+    background-color: #f8fafc;
+    border: 1px solid rgba(0, 0, 0, 0.065);
+    border-radius: 18px;
+    padding: 20px 22px;
+}
+
+.detail-title {
+    font-size: 23px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.meta-tile {
+    background-color: #f8fafc;
+    border: 1px solid rgba(0, 0, 0, 0.065);
+    border-radius: 12px;
+    padding: 10px 14px;
+}
+
+.meta-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #4b5563;
+}
+
+.nav-btn:focus-visible,
+.pill-btn:focus-visible,
+.primary-btn:focus-visible,
+.danger-btn:focus-visible {
+    outline: 2px solid #0284c7;
+    outline-offset: 2px;
+}
+
+.meta-value {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.about-card {
+    background-color: #f8fafc;
+    border: 1px solid rgba(0, 0, 0, 0.065);
+    border-radius: 16px;
+    padding: 18px 20px;
+}
+
+.detail-desc {
+    font-size: 13px;
+    color: #374151;
+}
+
+.screenshot-frame {
+    background-color: #f1f5f9;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 14px;
+    padding: 4px;
+}
+
+.onboard-card {
+    background-color: #f8fafc;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 20px;
+    padding: 36px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+.step-pill {
+    background-color: rgba(2, 132, 199, 0.12);
+    color: #0369a1;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.onboard-title {
+    font-size: 21px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.onboard-sub {
+    font-size: 13px;
+    color: #4b5563;
+}
+
+.log-box {
+    background-color: #f1f5f9;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: monospace;
+    font-size: 11px;
+    color: #374151;
+}
+
+.progress-card {
+    background-color: #f8fafc;
+    border: 1px solid rgba(15, 23, 42, 0.09);
+    border-radius: 12px;
+    padding: 12px 14px;
+}
+
+.progress-card-error {
+    background-color: #fef2f2;
+    border: 1px solid rgba(220, 38, 38, 0.25);
+}
+
+.progress-stage {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.progress-stage-error {
+    color: #b91c1c;
+}
+
+.progress-detail {
+    font-size: 12px;
+    color: #475569;
+}
+
+.progress-stats {
+    font-size: 12px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+progressbar.store-progress trough {
+    min-height: 8px;
+    border-radius: 999px;
+    background-color: #e2e8f0;
+    border: none;
+}
+
+progressbar.store-progress progress {
+    min-height: 8px;
+    border-radius: 999px;
+    background-color: #0284c7;
+}
+
+.muted-status {
+    font-size: 12px;
+    color: #6b7280;
+}
