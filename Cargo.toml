@@ -8,3 +8,4 @@ description = "Slick Store - Flatpak/Flathub app store for SlickOS"
 gtk4 = { version = "0.9", features = ["v4_14"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
+slick-theme = { path = "../slick-theme" }

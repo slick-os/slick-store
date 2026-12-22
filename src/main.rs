@@ -10,14 +10,12 @@ use gtk4::gio;
 use gtk4::glib;
 use gtk4::prelude::*;
 use gtk4::{
-    Align, Application, ApplicationWindow, Box as GtkBox, Button, ContentFit, CssProvider, Entry,
-    FlowBox, Image, Label, Orientation, Picture, PolicyType, ProgressBar, ScrolledWindow,
-    SelectionMode, Spinner, Stack, StackTransitionType,
+    Align, Application, ApplicationWindow, Box as GtkBox, Button, ContentFit, Entry, FlowBox,
+    Image, Label, Orientation, Picture, PolicyType, ProgressBar, ScrolledWindow, SelectionMode,
+    Spinner, Stack, StackTransitionType,
 };
 use std::cell::{Cell, RefCell};
 use std::collections::HashSet;
-use std::fs;
-use std::path::PathBuf;
 use std::process::Command;
 use std::rc::Rc;
 use std::sync::mpsc;
@@ -35,23 +33,6 @@ const ICON_OFFICE_SM: &[u8] = include_bytes!("../../slick-shell/assets/store_off
 const ICON_DEV_SM: &[u8] = include_bytes!("../../slick-shell/assets/store_dev_sm.png");
 const ICON_UTIL_SM: &[u8] = include_bytes!("../../slick-shell/assets/store_util_sm.png");
 const ICON_GAME_SM: &[u8] = include_bytes!("../../slick-shell/assets/store_game_sm.png");
-
-fn theme_file() -> PathBuf {
-    let home = std::env::var("HOME").unwrap_or_else(|_| "/home/slick".to_string());
-    PathBuf::from(home).join(".config/slickos/theme")
-}
-
-fn read_theme() -> String {
-    fs::read_to_string(theme_file())
-        .map(|s| if s.trim() == "light" { "light" } else { "dark" }.to_string())
-        .unwrap_or_else(|_| "dark".to_string())
-}
-
-#[allow(deprecated)]
-fn load_css(provider: &CssProvider, theme: &str) {
-    let css = if theme == "dark" { CSS_DARK } else { CSS_LIGHT };
-    provider.load_from_data(css);
-}
 
 fn image_from_static(bytes: &'static [u8], size: i32) -> Image {
     let img = Image::new();
@@ -958,18 +939,6 @@ fn build_onboard_page(
 }
 
 fn build_ui(app: &Application) {
-    let provider = CssProvider::new();
-    let current_theme = Rc::new(RefCell::new(read_theme()));
-    load_css(&provider, &current_theme.borrow());
-
-    if let Some(display) = gtk4::gdk::Display::default() {
-        gtk4::style_context_add_provider_for_display(
-            &display,
-            &provider,
-            gtk4::STYLE_PROVIDER_PRIORITY_APPLICATION,
-        );
-    }
-
     let (mon_w, mon_h) = gtk4::gdk::Display::default()
         .and_then(|d| d.monitors().item(0))
         .and_then(|o| o.downcast::<gtk4::gdk::Monitor>().ok())
@@ -987,19 +956,11 @@ fn build_ui(app: &Application) {
         .build();
     win.add_css_class("store-win");
 
-    let provider_c = provider.clone();
-    let theme_c = Rc::clone(&current_theme);
     let win_c = win.downgrade();
-    glib::timeout_add_local(Duration::from_millis(500), move || {
-        let t = read_theme();
-        if t != *theme_c.borrow() {
-            *theme_c.borrow_mut() = t.clone();
-            load_css(&provider_c, &t);
-            if let Some(w) = win_c.upgrade() {
-                w.queue_draw();
-            }
+    let _theme = slick_theme::install_and_watch_with(CSS_DARK, CSS_LIGHT, move |_| {
+        if let Some(w) = win_c.upgrade() {
+            w.queue_draw();
         }
-        glib::ControlFlow::Continue
     });
 
     let root_stack = Stack::new();

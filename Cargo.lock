@@ -549,6 +549,14 @@ dependencies = [
  "gtk4",
  "serde",
  "serde_json",
+ "slick-theme",
+]
+
+[[package]]
+name = "slick-theme"
+version = "0.1.0"
+dependencies = [
+ "gtk4",
 ]
 
 [[package]]
